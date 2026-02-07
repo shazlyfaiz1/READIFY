@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>READIFY | Reading Flow</title>
+  <link rel="stylesheet" href="reading-flow.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <img src="Logo.png" alt="READIFY logo" class="logo" />
+      <span class="brand">READIFY</span>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="book-explorer.html">Book Explorer</a>
+      <a href="progress-tracker.html">Progress Tracker</a>
+      <a href="recommender.html">Recommender</a>
+      <a class="active" href="reading-flow.html">Reading Flow</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <!-- TITLE (same style as tracker) -->
+  <section class="page-title">
+    <p class="mini-title">Reading Flow</p>
+    <h1>Reading Flow</h1>
+  </section>
+
+  <!-- MAIN -->
+  <main class="wrap">
+    <section class="grid">
+
+      <!-- LEFT: SOUND -->
+      <div class="card">
+        <h2 class="card-head">Cozy Sound</h2>
+
+        <label class="label" for="soundSelect">Select Sound</label>
+        <select id="soundSelect" class="select">
+          <option value="rain">Rain</option>
+          <option value="fire">Fireplace</option>
+          <option value="waves">Waves</option>
+          <option value="forest">Forest</option>
+          <option value="cafe">Cafe</option>
+          <option value="whitenoise">White Noise</option>
+        </select>
+
+        <div class="vol-row">
+          <label class="label" for="volRange">Volume</label>
+          <input type="range" id="volRange" min="0" max="100" value="35">
+          <span class="vol-text" id="volText">35%</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn gold" id="toggleSoundBtn">Play / Stop</button>
+        </div>
+
+        <p class="small" id="soundMsg">Sound: Off</p>
+      </div>
+
+      <!-- RIGHT: COMPLETED -->
+      <div class="card">
+        <h2 class="card-head">Completed Books</h2>
+
+        <label class="label" for="bookInput">Finished Book</label>
+        <input class="text" id="bookInput" type="text" placeholder="e.g. 1984">
+
+        <div class="btn-row">
+          <button class="btn gold" id="addBtn">Save</button>
+          <button class="btn outline" id="clearBtn">Clear</button>
+        </div>
+
+        <ul class="list" id="completedList"></ul>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> READIFY</p>
+  </footer>
+
+  <script src="reading-flow.js"></script>
+</body>
+</html>
+
+

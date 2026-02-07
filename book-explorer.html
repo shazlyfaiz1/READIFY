@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>READIFY | Book Explorer</title>
+
+  <link rel="stylesheet" href="book-explorer.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <img src="Logo.png" alt="READIFY Logo" class="logo" />
+      <span class="brand">READIFY</span>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a class="active" href="book-explorer.html">Book Explorer</a>
+      <a href="progress-tracker.html">Progress Tracker</a>
+      <a href="recommender.html">Recommender</a>
+      <a href="reading-flow.html">Reading Flow</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="page-head">
+    <h1>Book Explorer</h1>
+    <p>Search, filter, and build your reading list.</p>
+  </section>
+
+  <!-- CONTROLS -->
+  <section class="controls">
+    <div class="control">
+      <label for="searchInput">Search</label>
+      <input id="searchInput" type="text" placeholder="Type title or author..." />
+    </div>
+
+    <div class="control">
+      <label for="genreSelect">Genre</label>
+      <select id="genreSelect">
+        <option value="all">All</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label for="sortSelect">Sort</label>
+      <select id="sortSelect">
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+        <option value="ratingHigh">Rating (High)</option>
+        <option value="ratingLow">Rating (Low)</option>
+      </select>
+    </div>
+
+    <button class="btn" id="clearBtn">Clear</button>
+  </section>
+
+  <!-- MAIN LAYOUT -->
+  <main class="layout">
+    <!-- BOOK LIST -->
+    <section>
+      <h2 class="section-title">Books</h2>
+      <div class="grid" id="bookGrid"></div>
+      <p class="empty" id="emptyMsg">No books match your search.</p>
+    </section>
+
+    <!-- READING LIST -->
+    <aside class="reading-list">
+      <h2 class="section-title">My Reading List</h2>
+      <p class="small">Saved in your browser (localStorage).</p>
+
+      <ul id="listItems" class="list"></ul>
+      <p class="empty" id="listEmpty">Your reading list is empty.</p>
+
+      <button class="btn btn-outline" id="clearListBtn">Clear List</button>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> READIFY</p>
+  </footer>
+
+  <script src="book-explorer.js"></script>
+</body>
+</html>
